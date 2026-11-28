@@ -1,3 +1,7 @@
+import heroCoffeeImg from '../assets/images/uruk_hero_coffee_1795894481246.jpg';
+import academyBaristaImg from '../assets/images/uruk_academy_barista_1795894480145.jpg';
+import warehouseSupplyImg from '../assets/images/uruk_warehouse_supply_1795894480879.jpg';
+
 export interface SectionLink {
   id: string;
   number: string;
@@ -132,9 +136,9 @@ export interface DigitalPhase {
 }
 
 export const GENERATED_IMAGES = {
-  hero: '/src/assets/images/uruk_hero_coffee_1795894481246.jpg',
-  academy: '/src/assets/images/uruk_academy_barista_1795894480145.jpg',
-  warehouse: '/src/assets/images/uruk_warehouse_supply_1795894480879.jpg',
+  hero: heroCoffeeImg,
+  academy: academyBaristaImg,
+  warehouse: warehouseSupplyImg,
 } as const;
 
 export const MANUAL_META = {
