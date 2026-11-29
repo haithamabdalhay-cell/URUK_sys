@@ -212,9 +212,6 @@ export const OVERVIEW_PILLARS: OverviewPillar[] = [
   },
 ];
 
-export const ORGANIZATIONAL_NOTE =
-  'ملاحظة تنظيمية: تم اعتماد مسمى «المدير العام» لزين بدلاً من مدير عمليات فقط لأنه يدير العمل اليومي للشركة بالتنسيق المباشر مع الرئيس التنفيذي، مع بقاء السيد مرتضى صاحب القرار النهائي في الأمور الاستراتيجية والمالية وتوزيع مهام الموظفين.';
-
 export const EMPLOYEES: EmployeeProfile[] = [
   {
     id: 'murtada',
