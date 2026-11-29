@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Crown,
+  FileCheck2,
   Scale,
   Search,
   Wallet,
-  FileCheck2,
 } from 'lucide-react';
 import {
   AUTHORITY_MATRIX,
@@ -16,11 +16,11 @@ import {
 import { SectionHeading } from './SectionHeading';
 
 const FILTER_OPTIONS: { id: ApprovalCategory; label: string }[] = [
-  { id: 'all', label: 'جميع القرارات (14)' },
-  { id: 'ceo', label: 'موافقة CEO' },
-  { id: 'delegated', label: 'ضمن الصلاحيات والخطة' },
-  { id: 'budget', label: 'وفق الميزانية المعتمدة' },
-  { id: 'finance', label: 'موافقة / مراجعة مالية' },
+  { id: 'all', label: 'الكل (14)' },
+  { id: 'ceo', label: 'الرئيس التنفيذي' },
+  { id: 'delegated', label: 'ضمن الصلاحيات' },
+  { id: 'budget', label: 'حسب الميزانية' },
+  { id: 'finance', label: 'مالية ومراجعة' },
 ];
 
 function ApprovalIndicator({ row }: { row: AuthorityRow }) {
@@ -69,8 +69,7 @@ export function AuthorityMatrixSection() {
         !q ||
         row.decision.toLowerCase().includes(q) ||
         row.executor.toLowerCase().includes(q) ||
-        row.approval.toLowerCase().includes(q) ||
-        row.statusLabel.toLowerCase().includes(q);
+        row.approval.toLowerCase().includes(q);
       return matchesCategory && matchesQuery;
     });
   }, [activeFilter, query]);
@@ -78,22 +77,20 @@ export function AuthorityMatrixSection() {
   return (
     <section
       id="authority"
-      className="border-b border-[#EAE0D3] bg-white py-16 lg:py-24"
+      className="border-b border-[#EAE0D3] bg-white py-14 lg:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          number="07"
-          kicker="نظام القرارات والاعتمادات"
-          title="مصفوفة الصلاحيات الإدارية والمالية"
-          description="مرجع حاسم يحدد الجهة المسؤولة عن تنفيذ كل قرار والجهة المخوّلة بالموافقة عليه لضمان الانضباط المؤسسي ومنع تضارب الصلاحيات."
+          number="05"
+          title="مصفوفة الصلاحيات"
+          description="مرجع سريع يحدد المسؤول عن تنفيذ كل قرار ومن يملك حق الموافقة عليه."
         />
 
-        {/* Controls Bar: Interactive Filter Tabs + Search */}
-        <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        <div className="mb-5 flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
           <div
             role="tablist"
-            aria-label="تصفية القرارات حسب نوع الموافقة"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl bg-[#F7F3ED] p-1.5"
+            aria-label="تصفية الصلاحيات"
+            className="flex flex-wrap items-center gap-1 rounded-xl bg-[#F7F3ED] p-1"
           >
             {FILTER_OPTIONS.map((opt) => {
               const isSelected = activeFilter === opt.id;
@@ -104,10 +101,10 @@ export function AuthorityMatrixSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveFilter(opt.id)}
-                  className={`min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#75513B] ${
+                  className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
                     isSelected
-                      ? 'bg-[#211A16] text-[#F7F3ED] shadow-xs'
-                      : 'text-[#75513B] hover:bg-white/70 hover:text-[#211A16]'
+                      ? 'bg-[#211A16] text-[#F7F3ED]'
+                      : 'text-[#75513B] hover:bg-white/80 hover:text-[#211A16]'
                   }`}
                 >
                   {opt.label}
@@ -116,12 +113,12 @@ export function AuthorityMatrixSection() {
             })}
           </div>
 
-          <div className="relative w-full lg:w-72">
+          <div className="relative w-full lg:w-64">
             <label htmlFor="authority-search" className="sr-only">
-              بحث في مصفوفة الصلاحيات
+              بحث في الصلاحيات
             </label>
             <Search
-              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#75513B]"
+              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#75513B]"
               aria-hidden="true"
             />
             <input
@@ -129,26 +126,25 @@ export function AuthorityMatrixSection() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="ابحث عن قرار أو مسؤول..."
-              className="w-full rounded-lg border border-[#EAE0D3] bg-[#F7F3ED]/60 py-2.5 pr-10 pl-3.5 text-sm text-[#292521] placeholder:text-[#75513B]/65 focus:border-[#B99A68] focus:bg-white focus:outline-none"
+              placeholder="ابحث عن قرار أو اسم..."
+              className="w-full rounded-lg border border-[#EAE0D3] bg-[#F7F3ED]/60 py-2 pr-9 pl-3 text-sm text-[#292521] placeholder:text-[#75513B]/65 focus:border-[#B99A68] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
 
-        {/* Clean 3-Column Table (Desktop) & Cards (Mobile) */}
         <div className="overflow-hidden rounded-2xl border border-[#EAE0D3] bg-white">
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full border-collapse text-right">
               <thead>
                 <tr className="border-b border-[#EAE0D3] bg-[#F7F3ED]">
-                  <th className="px-6 py-4 text-xs font-bold text-[#75513B]">
+                  <th className="px-5 py-3.5 text-xs font-bold text-[#75513B]">
                     القرار
                   </th>
-                  <th className="px-6 py-4 text-xs font-bold text-[#75513B]">
+                  <th className="px-5 py-3.5 text-xs font-bold text-[#75513B]">
                     المسؤول عن التنفيذ
                   </th>
-                  <th className="px-6 py-4 text-xs font-bold text-[#75513B]">
-                    جهة الموافقة والاعتماد
+                  <th className="px-5 py-3.5 text-xs font-bold text-[#75513B]">
+                    جهة الموافقة
                   </th>
                 </tr>
               </thead>
@@ -157,9 +153,9 @@ export function AuthorityMatrixSection() {
                   <tr>
                     <td
                       colSpan={3}
-                      className="px-6 py-10 text-center text-sm text-[#75513B]"
+                      className="px-5 py-8 text-center text-sm text-[#75513B]"
                     >
-                      لا توجد قرارات مطابقة لخيارات البحث الحالية.
+                      لا توجد نتائج مطابقة.
                     </td>
                   </tr>
                 ) : (
@@ -168,19 +164,14 @@ export function AuthorityMatrixSection() {
                       key={row.id}
                       className="transition-colors hover:bg-[#F7F3ED]/50"
                     >
-                      <td className="px-6 py-4 text-sm font-semibold text-[#211A16]">
+                      <td className="px-5 py-3.5 text-sm font-semibold text-[#211A16]">
                         {row.decision}
                       </td>
-                      <td className="px-6 py-4 text-sm text-[#292521]">
+                      <td className="px-5 py-3.5 text-sm text-[#292521]">
                         {row.executor}
                       </td>
-                      <td className="px-6 py-4">
-                        <div className="flex flex-col gap-0.5">
-                          <ApprovalIndicator row={row} />
-                          <span className="text-xs text-[#75513B]/80">
-                            {row.statusLabel}
-                          </span>
-                        </div>
+                      <td className="px-5 py-3.5">
+                        <ApprovalIndicator row={row} />
                       </td>
                     </tr>
                   ))
@@ -189,26 +180,19 @@ export function AuthorityMatrixSection() {
             </table>
           </div>
 
-          {/* Mobile Stacked Rows */}
           <div className="divide-y divide-[#EAE0D3] md:hidden">
             {filteredRows.length === 0 ? (
               <div className="p-6 text-center text-sm text-[#75513B]">
-                لا توجد قرارات مطابقة لخيارات البحث الحالية.
+                لا توجد نتائج مطابقة.
               </div>
             ) : (
               filteredRows.map((row) => (
-                <div key={row.id} className="space-y-2.5 p-4">
-                  <p className="text-base font-bold text-[#211A16]">
+                <div key={row.id} className="space-y-2 p-4">
+                  <p className="text-sm font-bold text-[#211A16]">
                     {row.decision}
                   </p>
                   <div className="flex items-center justify-between text-xs text-[#75513B]">
-                    <span>المسؤول عن التنفيذ</span>
-                    <span className="font-semibold text-[#292521]">
-                      {row.executor}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between border-t border-[#EAE0D3]/60 pt-2.5">
-                    <span className="text-xs text-[#75513B]">الموافقة</span>
+                    <span>التنفيذ: {row.executor}</span>
                     <ApprovalIndicator row={row} />
                   </div>
                 </div>
@@ -217,18 +201,12 @@ export function AuthorityMatrixSection() {
           </div>
         </div>
 
-        {/* Fundamental Financial Rule Callout */}
-        <div className="mt-8 rounded-2xl border border-[#B99A68]/50 bg-[#211A16] p-6 text-[#F7F3ED] sm:p-7">
-          <div className="flex items-start gap-4">
-            <Scale className="mt-0.5 h-6 w-6 shrink-0 text-[#B99A68]" />
-            <div>
-              <p className="text-xs font-semibold text-[#B99A68]">
-                مبدأ الفصل بين الصلاحيات والرقابة المالية
-              </p>
-              <p className="mt-2 max-w-4xl text-base font-medium leading-relaxed text-[#F7F3ED]">
-                {FINANCIAL_GOVERNANCE_RULE}
-              </p>
-            </div>
+        <div className="mt-6 rounded-xl border border-[#B99A68]/45 bg-[#211A16] p-5 text-[#F7F3ED]">
+          <div className="flex items-start gap-3">
+            <Scale className="mt-0.5 h-5 w-5 shrink-0 text-[#B99A68]" />
+            <p className="text-sm leading-relaxed text-[#F7F3ED]">
+              {FINANCIAL_GOVERNANCE_RULE}
+            </p>
           </div>
         </div>
       </div>

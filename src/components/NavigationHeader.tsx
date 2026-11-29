@@ -78,30 +78,30 @@ export function NavigationHeader({
     if (item.employeeId) {
       window.setTimeout(() => {
         onOpenEmployee(item.employeeId!);
-      }, 360);
+      }, 320);
     }
   };
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[#EAE0D3] bg-[#F7F3ED]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+          {/* Zone 1: Brand Wordmark */}
           <a
             href="#overview"
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('overview');
             }}
-            className="font-latin text-xl font-bold tracking-[0.18em] text-[#211A16] whitespace-nowrap shrink-0 transition-colors hover:text-[#75513B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#75513B]"
+            className="text-xl font-bold tracking-[0.16em] text-[#211A16] whitespace-nowrap shrink-0 transition-colors hover:text-[#75513B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#75513B]"
             dir="ltr"
           >
             {MANUAL_META.brand}
           </a>
 
-          {/* Zone 2: 5 concise single-line Arabic navigation links */}
+          {/* Zone 2: 5 concise single-line Arabic links */}
           <nav
-            aria-label="التنقل الرئيسي في الدليل"
+            aria-label="التنقل الرئيسي"
             className="hidden items-center gap-7 lg:flex"
           >
             {topBarLinks.map((link) => {
@@ -132,7 +132,7 @@ export function NavigationHeader({
             })}
           </nav>
 
-          {/* Zone 3: 1 primary action button — Full Section Index & Search */}
+          {/* Zone 3: 1 Primary Action — Index & Search */}
           <div className="shrink-0">
             <button
               type="button"
@@ -147,7 +147,6 @@ export function NavigationHeader({
           </div>
         </div>
 
-        {/* Thin reading depth progress hairline */}
         <motion.div
           aria-hidden="true"
           className="h-[2px] origin-right bg-[#B99A68]"
@@ -155,17 +154,15 @@ export function NavigationHeader({
         />
       </header>
 
-      {/* Slide-out Full Section Index & Instant Search Drawer */}
       <AnimatePresence>
         {drawerOpen && (
           <div
             id="uruk-index-drawer"
             role="dialog"
             aria-modal="true"
-            aria-label="فهرس الدليل والبحث الفوري"
+            aria-label="فهرس الدليل والبحث"
             className="fixed inset-0 z-50 flex justify-start"
           >
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -175,7 +172,6 @@ export function NavigationHeader({
               className="fixed inset-0 bg-[#211A16]/55 backdrop-blur-xs"
             />
 
-            {/* Drawer Panel (RTL right edge -> flex justify-start places it on the right in RTL) */}
             <motion.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
@@ -186,7 +182,7 @@ export function NavigationHeader({
               <div className="flex items-center justify-between border-b border-[#EAE0D3] px-6 py-5">
                 <div>
                   <p className="font-display text-lg font-bold text-[#211A16]">
-                    فهرس الدليل الرسمي
+                    فهرس الدليل
                   </p>
                   <p className="mt-0.5 text-xs text-[#75513B]">
                     {MANUAL_META.versionLabel}
@@ -196,16 +192,15 @@ export function NavigationHeader({
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="إغلاق الفهرس"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#EAE0D3] bg-white text-[#292521] transition-colors hover:bg-[#EAE0D3]/60 focus-visible:outline-2 focus-visible:outline-[#75513B]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#EAE0D3] bg-white text-[#292521] transition-colors hover:bg-[#EAE0D3]/60"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
-              {/* Instant Search Field */}
               <div className="border-b border-[#EAE0D3] bg-white/70 px-6 py-4">
                 <label htmlFor="manual-global-search" className="sr-only">
-                  ابحث في الأدوار والصلاحيات والقواعد
+                  بحث في الدليل
                 </label>
                 <div className="relative">
                   <Search
@@ -218,7 +213,7 @@ export function NavigationHeader({
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="ابحث عن موظف، صلاحية، قاعدة، أو إجراء..."
+                    placeholder="ابحث بالاسم، الصلاحية، أو الإجراء..."
                     className="w-full rounded-lg border border-[#EAE0D3] bg-white py-2.5 pr-10 pl-9 text-sm text-[#292521] placeholder:text-[#75513B]/65 focus:border-[#B99A68] focus:outline-none"
                   />
                   {searchQuery && (
@@ -234,23 +229,20 @@ export function NavigationHeader({
                 </div>
               </div>
 
-              {/* Body: Either Search Results or Full 12-Section Index */}
               <div className="flex-1 overflow-y-auto px-4 py-4">
                 {searchQuery.trim() ? (
                   <div>
                     <div className="mb-3 flex items-center justify-between px-2 text-xs text-[#75513B]">
-                      <span>نتائج البحث الفوري</span>
-                      <span className="font-latin tabular-nums">
-                        {searchResults.length} نتيجة
-                      </span>
+                      <span>نتائج البحث</span>
+                      <span className="tabular-nums">{searchResults.length} نتيجة</span>
                     </div>
                     {searchResults.length === 0 ? (
                       <div className="rounded-xl border border-[#EAE0D3] bg-white p-6 text-center">
                         <p className="text-sm font-medium text-[#211A16]">
-                          لا توجد نتائج مطابقة لـ «{searchQuery}»
+                          لا توجد نتائج لـ «{searchQuery}»
                         </p>
                         <p className="mt-1 text-xs text-[#75513B]">
-                          جرّب البحث باسم موظف (مثل: باقر، زين، هيثم) أو مصطلح إداري (مثل: خصومات، جرد، فواتير).
+                          جرّب البحث باسم موظف أو كلمة مثل: خصومات، جرد، فواتير.
                         </p>
                       </div>
                     ) : (
@@ -264,7 +256,7 @@ export function NavigationHeader({
                             >
                               <div className="flex w-full items-center justify-between gap-2 text-xs text-[#75513B]">
                                 <span>{result.category}</span>
-                                <ArrowUpLeft className="h-3.5 w-3.5 text-[#B99A68] transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
+                                <ArrowUpLeft className="h-3.5 w-3.5 text-[#B99A68]" />
                               </div>
                               <p className="mt-1 text-sm font-semibold text-[#211A16]">
                                 {result.title}
@@ -279,7 +271,7 @@ export function NavigationHeader({
                     )}
                   </div>
                 ) : (
-                  <nav aria-label="جميع أقسام الدليل" className="space-y-1">
+                  <nav aria-label="أقسام الدليل" className="space-y-1">
                     {MANUAL_SECTIONS.map((section) => {
                       const isActive = activeSectionId === section.id;
                       return (
@@ -294,7 +286,7 @@ export function NavigationHeader({
                           }`}
                         >
                           <span
-                            className={`mt-0.5 font-latin text-xs font-semibold tabular-nums ${
+                            className={`mt-0.5 text-xs font-semibold tabular-nums ${
                               isActive ? 'text-[#B99A68]' : 'text-[#75513B]'
                             }`}
                           >
@@ -310,9 +302,7 @@ export function NavigationHeader({
                             </p>
                             <p
                               className={`mt-0.5 text-xs ${
-                                isActive
-                                  ? 'text-[#EAE0D3]/75'
-                                  : 'text-[#75513B]'
+                                isActive ? 'text-[#EAE0D3]/75' : 'text-[#75513B]'
                               }`}
                             >
                               {section.subtitle}
@@ -326,9 +316,7 @@ export function NavigationHeader({
               </div>
 
               <div className="border-t border-[#EAE0D3] px-6 py-4 text-xs text-[#75513B]">
-                <span className="font-latin" dir="ltr">
-                  {MANUAL_META.businessUnits}
-                </span>
+                {MANUAL_META.businessUnits}
               </div>
             </motion.aside>
           </div>

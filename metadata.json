@@ -1,6 +1,6 @@
 {
-  "name": "URUK — الدليل الإداري والتشغيلي الرسمي",
-  "description": "البوابة المؤسسية التفاعلية للهيكل الإداري والتشغيلي لشركة URUK Coffee & Beverage Supply ووحدة URUK Academy — الإصدار الأول، نوفمبر 2026.",
+  "name": "URUK — دليل العمل والإدارة",
+  "description": "دليل الهيكل التنظيمي والصلاحيات وإجراءات التشغيل لشركة URUK للقهوة وتوريد المشروبات وأكاديمية URUK للتدريب — الإصدار الأول، نوفمبر 2026.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

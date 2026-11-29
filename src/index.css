@@ -11,7 +11,6 @@
 
   --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-latin: "Manrope", "IBM Plex Sans Arabic", system-ui, sans-serif;
 }
 
 @layer base {
@@ -19,7 +18,7 @@
     font-family: var(--font-sans);
     background-color: #F7F3ED;
     color: #292521;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
   }
 
   h1, h2, h3, h4 {
@@ -27,7 +26,6 @@
     text-wrap: balance;
   }
 
-  /* Respect user motion preferences */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto !important;
@@ -40,15 +38,10 @@
   }
 }
 
-.font-latin {
-  font-family: var(--font-latin);
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Refined subtle scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
